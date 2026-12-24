@@ -38,7 +38,8 @@
         "deb"
       ],
       "category": "AudioVideo",
-      "icon": "build/icon.png"
+      "icon": "build/icon.png",
+      "artifactName": "CineJoy-Linux.${ext}"
     },
     "win": {
       "target": [
@@ -49,7 +50,11 @@
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "CineJoy-Windows-Setup.exe"
+    },
+    "portable": {
+      "artifactName": "CineJoy-Windows-Portable.exe"
     },
     "mac": {
       "target": [
@@ -57,7 +62,8 @@
         "zip"
       ],
       "category": "public.app-category.entertainment",
-      "icon": "build/icon.png"
+      "icon": "build/icon.png",
+      "artifactName": "CineJoy-macOS.${ext}"
     }
   }
 }

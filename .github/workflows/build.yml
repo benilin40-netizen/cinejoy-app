@@ -1,10 +1,17 @@
-name: Build CineJoy Apps
+name: Build & Release CineJoy Apps
 
 on:
   workflow_dispatch:
   push:
     branches: [ main ]
     tags: [ "v*" ]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cinejoy-release-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   android:
@@ -29,11 +36,13 @@ jobs:
           gradle-version: "8.8"
       - name: Build universal APK (Phone, Tablet & Android TV)
         working-directory: android
-        run: gradle assembleRelease --no-daemon
+        run: |
+          gradle assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk CineJoy-Android-and-TV.apk
       - uses: actions/upload-artifact@v4
         with:
           name: cinejoy-android-and-tv-apk
-          path: android/app/build/outputs/apk/release/*.apk
+          path: android/CineJoy-Android-and-TV.apk
 
   desktop-linux:
     name: Desktop (Linux AppImage & deb)
@@ -46,14 +55,14 @@ jobs:
       - name: Install & Build Linux packages
         working-directory: desktop
         run: |
-          npm install
+          npm ci
           npx electron-builder --linux AppImage deb --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: cinejoy-linux
           path: |
-            desktop/dist/*.AppImage
-            desktop/dist/*.deb
+            desktop/dist/CineJoy-Linux.AppImage
+            desktop/dist/CineJoy-Linux.deb
 
   desktop-windows:
     name: Desktop (Windows exe)
@@ -66,12 +75,14 @@ jobs:
       - name: Install & Build Windows installers
         working-directory: desktop
         run: |
-          npm install
+          npm ci
           npx electron-builder --win nsis portable --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: cinejoy-windows
-          path: desktop/dist/*.exe
+          path: |
+            desktop/dist/CineJoy-Windows-Setup.exe
+            desktop/dist/CineJoy-Windows-Portable.exe
 
   desktop-macos:
     name: Desktop (macOS dmg & zip)
@@ -84,14 +95,14 @@ jobs:
       - name: Install & Build macOS packages
         working-directory: desktop
         run: |
-          npm install
+          npm ci
           npx electron-builder --mac dmg zip --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: cinejoy-macos
           path: |
-            desktop/dist/*.dmg
-            desktop/dist/*.zip
+            desktop/dist/CineJoy-macOS.dmg
+            desktop/dist/CineJoy-macOS.zip
 
   ios:
     name: iOS (unsigned IPA)
@@ -116,8 +127,56 @@ jobs:
             archive
           mkdir -p build/Payload
           cp -R build/CineJoy.xcarchive/Products/Applications/CineJoy.app build/Payload/
-          cd build && zip -r CineJoy-ios-unsigned.ipa Payload
+          cd build && zip -r CineJoy-iOS-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
           name: cinejoy-ios-unsigned
-          path: ios/build/CineJoy-ios-unsigned.ipa
+          path: ios/build/CineJoy-iOS-unsigned.ipa
+
+  release:
+    name: Publish GitHub Release
+    needs: [android, desktop-linux, desktop-windows, desktop-macos, ios]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all platform builds
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: List release assets
+        run: ls -lh release-assets/
+      - name: Publish latest GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest' }}
+          name: ${{ startsWith(github.ref, 'refs/tags/') && format('CineJoy {0}', github.ref_name) || 'CineJoy Latest' }}
+          make_latest: "true"
+          generate_release_notes: false
+          body: |
+            ## Direct Downloads — CineJoy
+
+            Click any file below to download directly (no zip wrapper needed). All builds include **fullscreen landscape video** and **Picture-in-Picture (PiP)** support.
+
+            | Platform | Download |
+            |---|---|
+            | **Android & Android TV / Google TV** | `CineJoy-Android-and-TV.apk` |
+            | **Windows (Installer)** | `CineJoy-Windows-Setup.exe` |
+            | **Windows (Portable)** | `CineJoy-Windows-Portable.exe` |
+            | **macOS** | `CineJoy-macOS.dmg` / `CineJoy-macOS.zip` |
+            | **Linux (AppImage)** | `CineJoy-Linux.AppImage` |
+            | **Linux (Debian / Ubuntu)** | `CineJoy-Linux.deb` |
+            | **iOS (unsigned IPA)** | `CineJoy-iOS-unsigned.ipa` |
+
+            ### Quick Install Commands
+            **Linux / macOS:**
+            ```bash
+            curl -fsSL https://raw.githubusercontent.com/benilin40-netizen/cinejoy-app/main/install.sh | bash
+            ```
+
+            **Windows (PowerShell):**
+            ```powershell
+            irm https://raw.githubusercontent.com/benilin40-netizen/cinejoy-app/main/install.ps1 | iex
+            ```
+
+            > **iOS note:** `CineJoy-iOS-unsigned.ipa` can be sideloaded via AltStore or Sideloadly, or re-signed in Xcode.
+          files: release-assets/*

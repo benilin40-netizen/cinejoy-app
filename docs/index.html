@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download CineJoy — Android, Android TV, Desktop &amp; iOS</title>
+  <meta name="theme-color" content="#0b0b0f" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --surface: #13131b;
+      --surface-hover: #1a1a25;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #ffffff;
+      --muted: #a1a1b5;
+      --pink: #ff2d6f;
+      --orange: #ff4d2e;
+      --amber: #ffb300;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(640px 360px at 20% 0%, rgba(255, 45, 111, 0.16), transparent 65%),
+        radial-gradient(540px 320px at 85% 8%, rgba(255, 77, 46, 0.12), transparent 65%);
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .brand img {
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      box-shadow: 0 12px 36px rgba(255, 45, 111, 0.35);
+    }
+
+    .brand-name {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 580px;
+      font-size: 16px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--pink), var(--orange));
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(255, 45, 111, 0.35);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-secondary:hover { background: var(--surface-hover); border-color: rgba(255,255,255,0.18); }
+
+    .detected-hint {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 40px 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-title span {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover { border-color: rgba(255, 255, 255, 0.18); transform: translateY(-2px); }
+
+    .card.recommended {
+      border-color: rgba(255, 45, 111, 0.55);
+      background: linear-gradient(180deg, rgba(255, 45, 111, 0.08), var(--surface));
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 45, 111, 0.18);
+      color: #ff8fb1;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 13.5px;
+      flex: 1;
+    }
+
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.14s ease;
+    }
+
+    .dl-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .dl-btn.primary {
+      background: linear-gradient(135deg, var(--pink), var(--orange));
+      border-color: transparent;
+    }
+
+    .dl-btn.primary:hover { filter: brightness(1.07); }
+
+    .size {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 500;
+    }
+
+    .install-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cmd-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cmd-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .cmd-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #09090d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .cmd-bar code {
+      flex: 1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      color: #f3f4f6;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .copy-btn.copied { background: rgba(34, 197, 94, 0.2); border-color: rgba(34, 197, 94, 0.5); color: #86efac; }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+
+    details + details { margin-top: 10px; }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14.5px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    summary::after { content: "+"; color: var(--muted); font-size: 18px; }
+    details[open] summary::after { content: "−"; }
+
+    details p, details ol {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    details ol { padding-left: 20px; display: grid; gap: 5px; }
+    details code { background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 5px; color: #fff; font-size: 12px; }
+
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    footer a { color: #d4d4e4; text-decoration: none; }
+    footer a:hover { color: #fff; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="icon.png" alt="CineJoy logo" />
+        <span class="brand-name">CineJoy</span>
+      </div>
+      <div class="pill">
+        <span class="pill-dot"></span>
+        <span id="release-meta">Latest Release · Direct Downloads</span>
+      </div>
+      <h1>Watch CineJoy as a native app.</h1>
+      <p class="subtitle">
+        One-click downloads for Android, Android TV, Windows, macOS, Linux, and iOS — with fullscreen landscape video and Picture-in-Picture support.
+      </p>
+      <div class="hero-actions">
+        <a id="primary-dl" class="btn-primary" href="https://github.com/benilin40-netizen/cinejoy-app/releases/latest">
+          Download CineJoy
+        </a>
+        <a class="btn-secondary" href="https://github.com/benilin40-netizen/cinejoy-app/releases/latest" target="_blank" rel="noopener">
+          All Releases on GitHub
+        </a>
+        <a class="btn-secondary" href="https://cinejoy.benilin40.workers.dev/" target="_blank" rel="noopener">
+          Open Web App
+        </a>
+      </div>
+      <p id="detected-hint" class="detected-hint"></p>
+    </header>
+
+    <div class="section-title">
+      Choose your platform
+      <span>Direct binaries · No zip wrappers</span>
+    </div>
+
+    <div class="grid">
+      <article class="card" data-platform="android">
+        <div class="card-top">
+          <div class="card-title">Android &amp; Android TV</div>
+          <span class="badge" hidden>Your device</span>
+        </div>
+        <p class="card-desc">Universal APK for phones, tablets, Google TV, and Fire TV with Leanback banner, D-pad cursor, fullscreen landscape video, and native PiP.</p>
+        <div class="card-links">
+          <a class="dl-btn primary" data-asset="CineJoy-Android-and-TV.apk" href="https://github.com/benilin40-netizen/cinejoy-app/releases/latest/download/CineJoy-Android-and-TV.apk">
+            Download APK <span class="size" data-size="CineJoy-Android-and-TV.apk"></span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-platform="windows">
+        <div class="card-top">
+          <div class="card-title">Windows</div>
+          <span class="badge" hidden>Your device</span>
+        </div>
+        <p class="card-desc">Desktop app with fullscreen theater playback, Always-on-Top 16:9 Mini PiP (<code>Ctrl+Shift+P</code>), and persistent window size.</p>
+        <div class="card-links">
+          <a class="dl-btn primary" data-asset="CineJoy-Windows-Setup.exe" href="https://github.com/benilin40-netizen/cinejoy-app/releases/latest/download/CineJoy-Windows-Setup.exe">
+            Installer (.exe) <span class="size" data-size="CineJoy-Windows-Setup.exe"></span>
+          </a>
+          <a class="dl-btn" data-asset="CineJoy-Windows-Portable.exe" href="https://github.com/benilin40-netizen/cinejoy-app/releases/latest/download/CineJoy-Windows-Portable.exe">
+            Portable <span class="size" data-size="CineJoy-Windows-Portable.exe"></span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-platform="macos">
+        <div class="card-top">
+          <div class="card-title">macOS</div>
+          <span class="badge" hidden>Your device</span>
+        </div>
+        <p class="card-desc">Native-feel desktop wrapper with fullscreen video and Mini PiP mode (<code>Cmd+Shift+P</code>). Right-click → Open on first launch.</p>
+        <div class="card-links">
+          <a class="dl-btn primary" data-asset="CineJoy-macOS.dmg" href="https://github.com/benilin40-netizen/cinejoy-app/releases/latest/download/CineJoy-macOS.dmg">
+            Download .dmg <span class="size" data-size="CineJoy-macOS.dmg"></span>
+          </a>
+          <a class="dl-btn" data-asset="CineJoy-macOS.zip" href="https://github.com/benilin40-netizen/cinejoy-app/releases/latest/download/CineJoy-macOS.zip">
+            .zip <span class="size" data-size="CineJoy-macOS.zip"></span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-platform="linux">
+        <div class="card-top">
+          <div class="card-title">Linux</div>
+          <span class="badge" hidden>Your device</span>
+        </div>
+        <p class="card-desc">Portable AppImage for any distro or Debian/Ubuntu <code>.deb</code> package with fullscreen and Mini PiP mode (<code>Ctrl+Shift+P</code>).</p>
+        <div class="card-links">
+          <a class="dl-btn primary" data-asset="CineJoy-Linux.AppImage" href="https://github.com/benilin40-netizen/cinejoy-app/releases/latest/download/CineJoy-Linux.AppImage">
+            AppImage <span class="size" data-size="CineJoy-Linux.AppImage"></span>
+          </a>
+          <a class="dl-btn" data-asset="CineJoy-Linux.deb" href="https://github.com/benilin40-netizen/cinejoy-app/releases/latest/download/CineJoy-Linux.deb">
+            .deb <span class="size" data-size="CineJoy-Linux.deb"></span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-platform="ios">
+        <div class="card-top">
+          <div class="card-title">iOS (iPhone &amp; iPad)</div>
+          <span class="badge" hidden>Your device</span>
+        </div>
+        <p class="card-desc">SwiftUI + WKWebView app with native Picture-in-Picture and background audio. Unsigned IPA ready for AltStore, Sideloadly, or Xcode.</p>
+        <div class="card-links">
+          <a class="dl-btn primary" data-asset="CineJoy-iOS-unsigned.ipa" href="https://github.com/benilin40-netizen/cinejoy-app/releases/latest/download/CineJoy-iOS-unsigned.ipa">
+            Download .ipa <span class="size" data-size="CineJoy-iOS-unsigned.ipa"></span>
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <div class="section-title">
+      One-line desktop install
+      <span>Downloads &amp; installs the latest release automatically</span>
+    </div>
+
+    <div class="install-box">
+      <div class="cmd-row">
+        <div class="cmd-label">Linux / macOS (Terminal)</div>
+        <div class="cmd-bar">
+          <code id="cmd-unix">curl -fsSL https://raw.githubusercontent.com/benilin40-netizen/cinejoy-app/main/install.sh | bash</code>
+          <button class="copy-btn" data-copy="cmd-unix" type="button">Copy</button>
+        </div>
+      </div>
+      <div class="cmd-row">
+        <div class="cmd-label">Windows (PowerShell)</div>
+        <div class="cmd-bar">
+          <code id="cmd-win">irm https://raw.githubusercontent.com/benilin40-netizen/cinejoy-app/main/install.ps1 | iex</code>
+          <button class="copy-btn" data-copy="cmd-win" type="button">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Install guides</div>
+
+    <details>
+      <summary>Android Phones &amp; Tablets</summary>
+      <ol>
+        <li>Tap <strong>Download APK</strong> above to save <code>CineJoy-Android-and-TV.apk</code>.</li>
+        <li>Open the downloaded file and allow <em>Install unknown apps</em> if prompted.</li>
+        <li>Launch <strong>CineJoy</strong>. Rotate or tap fullscreen on any video for landscape mode, and press Home while fullscreen for Picture-in-Picture.</li>
+      </ol>
+    </details>
+
+    <details>
+      <summary>Android TV / Google TV / Fire TV</summary>
+      <ol>
+        <li>Install the <strong>Downloader</strong> app from your TV's store and enter: <code>https://github.com/benilin40-netizen/cinejoy-app/releases/latest/download/CineJoy-Android-and-TV.apk</code></li>
+        <li>Or push from a computer via ADB: <code>adb install CineJoy-Android-and-TV.apk</code></li>
+        <li>Use your remote's D-pad to glide the built-in cursor and press <strong>OK</strong> to click any title, search box, or player control.</li>
+      </ol>
+    </details>
+
+    <details>
+      <summary>iOS (iPhone &amp; iPad)</summary>
+      <ol>
+        <li>Download <code>CineJoy-iOS-unsigned.ipa</code> above.</li>
+        <li>Sideload it using <strong>AltStore</strong> or <strong>Sideloadly</strong> on your Mac/PC (or open <code>ios/</code> in Xcode with XcodeGen and your Apple ID).</li>
+        <li>On first launch, trust your developer profile in <em>Settings → General → VPN &amp; Device Management</em>.</li>
+      </ol>
+    </details>
+
+    <details>
+      <summary>macOS &amp; Linux Notes</summary>
+      <p>
+        On <strong>macOS</strong>, the app is unsigned — on first launch, right-click <code>CineJoy.app</code> in Applications and click <strong>Open</strong> (or run <code>xattr -dr com.apple.quarantine /Applications/CineJoy.app</code>).<br /><br />
+        On <strong>Linux</strong>, for the AppImage run <code>chmod +x CineJoy-Linux.AppImage &amp;&amp; ./CineJoy-Linux.AppImage</code>, or install the <code>.deb</code> with <code>sudo apt install ./CineJoy-Linux.deb</code>.
+      </p>
+    </details>
+
+    <footer>
+      <a href="https://github.com/benilin40-netizen/cinejoy-app" target="_blank" rel="noopener">Source on GitHub</a>
+      <a href="https://github.com/benilin40-netizen/cinejoy-app/releases" target="_blank" rel="noopener">Release History</a>
+      <a href="https://github.com/benilin40-netizen/cinejoy-app/issues" target="_blank" rel="noopener">Report an Issue</a>
+      <a href="https://cinejoy.benilin40.workers.dev/" target="_blank" rel="noopener">CineJoy Web</a>
+    </footer>
+  </div>
+
+  <script>
+    const REPO = 'benilin40-netizen/cinejoy-app';
+    const BASE = `https://github.com/${REPO}/releases/latest/download`;
+
+    function detectPlatform() {
+      const ua = navigator.userAgent.toLowerCase();
+      if (/android/.test(ua)) return { id: 'android', label: 'Android / Android TV', file: 'CineJoy-Android-and-TV.apk', cta: 'Download APK for Android' };
+      if (/iphone|ipad|ipod/.test(ua)) return { id: 'ios', label: 'iOS (unsigned IPA)', file: 'CineJoy-iOS-unsigned.ipa', cta: 'Download IPA for iOS' };
+      if (/win/.test(ua)) return { id: 'windows', label: 'Windows', file: 'CineJoy-Windows-Setup.exe', cta: 'Download for Windows' };
+      if (/mac/.test(ua)) return { id: 'macos', label: 'macOS', file: 'CineJoy-macOS.dmg', cta: 'Download for macOS' };
+      if (/linux/.test(ua)) return { id: 'linux', label: 'Linux', file: 'CineJoy-Linux.AppImage', cta: 'Download for Linux' };
+      return null;
+    }
+
+    const detected = detectPlatform();
+    if (detected) {
+      const primary = document.getElementById('primary-dl');
+      primary.href = `${BASE}/${detected.file}`;
+      primary.textContent = detected.cta;
+      document.getElementById('detected-hint').textContent = `Detected ${detected.label} — click above to download directly.`;
+      const card = document.querySelector(`.card[data-platform="${detected.id}"]`);
+      if (card) {
+        card.classList.add('recommended');
+        const badge = card.querySelector('.badge');
+        if (badge) badge.hidden = false;
+      }
+    }
+
+    function fmtSize(bytes) {
+      if (!bytes) return '';
+      const mb = bytes / (1024 * 1024);
+      return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    }
+
+    fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((release) => {
+        if (!release) return;
+        const meta = document.getElementById('release-meta');
+        const date = release.published_at ? new Date(release.published_at).toLocaleDateString() : '';
+        meta.textContent = `${release.name || release.tag_name}${date ? ` · Updated ${date}` : ''}`;
+        if (Array.isArray(release.assets)) {
+          release.assets.forEach((asset) => {
+            const el = document.querySelector(`[data-size="${asset.name}"]`);
+            if (el) el.textContent = `(${fmtSize(asset.size)})`;
+            document.querySelectorAll(`[data-asset="${asset.name}"]`).forEach((a) => {
+              a.href = asset.browser_download_url;
+            });
+            if (detected && asset.name === detected.file) {
+              document.getElementById('primary-dl').href = asset.browser_download_url;
+              document.getElementById('primary-dl').textContent = `${detected.cta} · ${fmtSize(asset.size)}`;
+            }
+          });
+        }
+      })
+      .catch(() => {});
+
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = document.getElementById(btn.dataset.copy).textContent.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = 'Copied!';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = 'Copy';
+            btn.classList.remove('copied');
+          }, 1800);
+        } catch {
+          btn.textContent = 'Select manually';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
