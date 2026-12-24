@@ -1,0 +1,25 @@
+# Android / Gradle
+android/.gradle/
+android/local.properties
+android/build/
+android/app/build/
+*.keystore
+*.jks
+
+# Desktop / Node
+desktop/node_modules/
+desktop/dist/
+
+# iOS / Xcode
+ios/CineJoy.xcodeproj/
+ios/build/
+ios/DerivedData/
+*.ipa
+*.xcarchive
+
+# Compiled distribution outputs
+dist/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

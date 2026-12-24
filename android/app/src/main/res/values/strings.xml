@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CineJoy</string>
+    <string name="offline_title">Unable to reach CineJoy</string>
+    <string name="offline_subtitle">Check your internet connection and try again.</string>
+    <string name="retry">Retry</string>
+    <string name="exit_confirm">Press Back again to exit CineJoy</string>
+    <string name="pip_action_label">PiP</string>
+</resources>

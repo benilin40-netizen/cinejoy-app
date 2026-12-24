@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cinejoy_bg">#0b0b0f</color>
+    <color name="cinejoy_surface">#14141c</color>
+    <color name="cinejoy_accent">#ff2d6f</color>
+    <color name="cinejoy_text">#ffffff</color>
+    <color name="cinejoy_muted">#a1a1b5</color>
+    <color name="ic_launcher_background">#0b0b0f</color>
+</resources>
